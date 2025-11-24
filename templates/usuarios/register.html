@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Cuenta</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ====== LADO IZQUIERDO (IMAGEN) ====== */
+        .left {
+            flex: 1;
+            background: #ddd url("https://images.unsplash.com/photo-1509023464722-18d996393ca8") center/cover no-repeat;
+        }
+
+        /* ====== LADO DERECHO (FORMULARIO) ====== */
+        .right {
+            flex: 1;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .form-box {
+            width: 80%;
+            max-width: 400px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 8px;
+            margin-top: 6px;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-bottom-color: #007bff;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #005ecb;
+        }
+
+        p {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left {
+                height: 35vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Lado izquierdo con imagen -->
+    <div class="left"></div>
+
+    <!-- Lado derecho con formulario -->
+    <div class="right">
+        <div class="form-box">
+
+            <h2>Registro de cuenta</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Nombre completo</label>
+                <input type="text" name="username" required placeholder="Ingresa tu nombre">
+
+                <label>Correo electrónico</label>
+                <input type="email" name="correo" required placeholder="ejemplo@gmail.com">
+
+                <label>Contraseña</label>
+                <input type="password" name="password" required placeholder="********">
+
+                <label>Confirmar contraseña</label>
+                <input type="password" name="confirm_password" required placeholder="********">
+
+                <button type="submit" class="btn">Iniciar</button>
+            </form>
+
+            <p>¿Ya tienes cuenta? <a href="{% url 'usuarios:login' %}">Inicia sesión</a></p>
+
+            {% for message in messages %}
+            <p style="color:red; text-align:center;">{{ message }}</p>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

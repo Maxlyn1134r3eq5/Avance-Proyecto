@@ -1,0 +1,195 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <style>
+      body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e9e9e9;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.login-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* COLUMNA IZQUIERDA */
+.login-image {
+    width: 50%;
+    position: relative;
+}
+
+.login-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ICONOS SOCIALES */
+.social-icons {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons img {
+    width: 38px;
+    cursor: pointer;
+}
+
+/* COLUMNA DERECHA */
+.login-form {
+    width: 50%;
+    background: white;
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-form h1 {
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+/* CAMPOS */
+.login-form label {
+    font-size: 14px;
+    color: #444;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 22px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    font-size: 16px;
+}
+
+/* RECORDAR */
+.recordar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.recordar label {
+    margin-left: 8px;
+}
+
+/* BOTÓN */
+button {
+    background: #0095ff;
+    border: none;
+    color: white;
+    padding: 14px 0;
+    width: 40%;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #007BCE;
+}
+
+/* TEXTO REGISTRO */
+.registro {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.registro a {
+    color: #2b7bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* MENSAJES */
+.msg {
+    margin-top: 10px;
+    color: red;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-image, .login-form {
+        width: 100%;
+        height: auto;
+    }
+
+    .login-form {
+        padding: 40px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="login-image">
+        <img src="{% static 'img/cancha_login.jpg' %}" alt="Cancha de fútbol">
+        <div class="social-icons">
+            <img src="{% static 'img/Facebook.png' %}" alt="fb">
+            <img src="{% static 'img/twitter.png' %}" alt="tw">
+            <img src="{% static 'img/Instagram1.png' %}" alt="ig">
+        </div>
+    </div>
+
+    <!-- COLUMNA DERECHA (FORMULARIO) -->
+    <div class="login-form">
+
+        <h1>Iniciar sesión</h1>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <!-- CAMBIO SOLICITADO: ahora pide nombre de usuario -->
+            <label>Nombre de usuario</label>
+            <input type="text" name="username" placeholder="Nombre de usuario" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="Contraseña" required>
+
+            <div class="recordar">
+                <input type="checkbox" id="recordar">
+                <label for="recordar">Recordar</label>
+            </div>
+
+            <button type="submit">Iniciar</button>
+        </form>
+
+        <p class="registro">
+            ¿Nuevo usuario?  
+            <a href="{% url 'usuarios:register' %}">Registrarse</a>
+        </p>
+
+        {% for message in messages %}
+            <p class="msg">{{ message }}</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

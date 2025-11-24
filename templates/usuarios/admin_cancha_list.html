@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Administrar Canchas</h2>
+
+<a href="{% url 'usuarios:admin_cancha_create' %}" class="btn btn-success mb-3">➕ Crear Cancha</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Ubicación</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for c in canchas %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.tipo }}</td>
+            <td>{{ c.ubicacion }}</td>
+            <td>${{ c.precio }}</td>
+            <td>
+                <a href="{% url 'usuarios:admin_cancha_edit' c.id %}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{% url 'usuarios:admin_cancha_delete' c.id %}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('¿Eliminar cancha?');">
+                   Eliminar
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

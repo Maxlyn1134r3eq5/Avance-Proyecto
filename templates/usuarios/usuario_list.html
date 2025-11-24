@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Usuarios</h2>
+
+<a href="{% url 'usuarios:usuario_create' %}">Crear Usuario</a>
+
+<table border="1" cellspacing="0" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for u in usuarios %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.rol }}</td>
+        <td>{{ u.is_active }}</td>
+
+        <td>
+            <a href="{% url 'usuarios:usuario_edit' u.id %}">Editar</a>
+            |
+            <a href="{% url 'usuarios:usuario_delete' u.id %}"
+               onclick="return confirm('¿Eliminar usuario {{ u.username }}?');">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

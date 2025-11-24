@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4 w-50">
+    <h2 class="text-center mb-4">Editar Reserva (Admin)</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <select name="usuario" class="form-select" required>
+                {% for u in usuarios %}
+                    <option value="{{ u.id }}" {% if u.id == reserva.usuario.id %}selected{% endif %}>
+                        {{ u.username }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cancha</label>
+            <select name="cancha" class="form-select" required>
+                {% for c in canchas %}
+                    <option value="{{ c.id }}" {% if c.id == reserva.cancha.id %}selected{% endif %}>
+                        {{ c.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fecha</label>
+            <input type="date" name="fecha_reserva" value="{{ reserva.fecha_reserva|date:'Y-m-d' }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hora Inicio</label>
+            <input type="time" name="hora_inicio" value="{{ reserva.hora_inicio }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hora Fin</label>
+            <input type="time" name="hora_fin" value="{{ reserva.hora_fin }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select name="estado" class="form-select">
+                <option value="pendiente" {% if reserva.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                <option value="confirmada" {% if reserva.estado == 'confirmada' %}selected{% endif %}>Confirmada</option>
+                <option value="cancelada" {% if reserva.estado == 'cancelada' %}selected{% endif %}>Cancelada</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100">Actualizar</button>
+    </form>
+</div>
+{% endblock %}

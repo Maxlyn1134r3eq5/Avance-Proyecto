@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Panel Admin{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            width: 240px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #1e1e2d;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 20px;
+            color: #b8b8c7;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #27293d;
+            color: white;
+        }
+
+        /* Contenedor principal */
+        .content {
+            margin-left: 240px;
+            padding: 25px;
+        }
+
+        /* Tarjetas */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Tabla */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2d89ef;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        /* Botones */
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            margin-right: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-primary { background: #2d89ef; }
+        .btn-success { background: #28a745; }
+        .btn-danger { background: #dc3545; }
+        .btn-warning { background: #f0ad4e; }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Mensajes Django */
+        .alert {
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .alert-success { background: #c8f7c5; border-left: 5px solid #2ecc71; }
+        .alert-error { background: #f7c5c5; border-left: 5px solid #e74c3c; }
+        .alert-info { background: #c5e3f7; border-left: 5px solid #3498db; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>ADMIN</h2>
+        <a href="/usuarios/listar/">Usuarios</a>
+        <a href="/canchas/listar/">Canchas</a>
+        <a href="/reservas/listar/">Reservas</a>
+        <a href="/pagos/listar/">Pagos</a>
+        <a href="/logout/">Cerrar Sesión</a>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="content">
+
+        <!-- Mensajes -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+</html>

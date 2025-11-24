@@ -1,0 +1,434 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inicio - CanchaYa!</title>
+
+  <!-- OPTIONAL: link to your global stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+  <style>
+    /* ---------- Variables ---------- */
+    :root {
+      --primary: #0d6efd;
+      --accent: #ff7043;
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --radius: 12px;
+      --gap: 22px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f3f4f6;
+      color: #111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* ---------- Top navbar ---------- */
+    .topbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 28px;
+      background: #fff;
+      border-bottom: 1px solid rgba(15,23,42,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand { font-weight:700; color:var(--primary); text-decoration:none; font-size:1.15rem; }
+    .navlinks { display:flex; gap:18px; align-items:center; }
+    .navlinks a { color:#374151; text-decoration:none; font-weight:500; }
+    .navlinks a:hover { color:var(--primary); }
+
+    /* ---------- Page layout ---------- */
+    .page {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--gap);
+      padding: 28px;
+      max-width: 1200px;
+      margin: 18px auto;
+    }
+
+    /* ---------- Sidebar filters ---------- */
+    .sidebar {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      height: fit-content;
+    }
+
+    .sidebar h4 { margin:0 0 12px 0; font-size:1rem; }
+    .filter-group { margin-bottom:18px; }
+    .filter-item { display:flex; justify-content:space-between; align-items:center; padding:6px 0; color:var(--muted); font-size:0.95rem; }
+
+    .range-label { font-size:0.9rem; color:#374151; margin-bottom:8px; }
+
+    /* ---------- Main content / hero ---------- */
+    .hero {
+      grid-column: 1 / -1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      min-height: 220px;
+      background-image: linear-gradient(rgba(6,8,18,0.46), rgba(6,8,18,0.12)), url("{% static 'img/futbol3.jpg' %}");
+      background-size: cover;
+      background-position: center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom: 18px;
+    }
+    .hero .inner {
+      color: #fff;
+      text-align:center;
+      padding: 36px 30px;
+      max-width: 920px;
+    }
+    .hero h1 { margin:0; font-size:2.2rem; letter-spacing:-0.5px; }
+    .hero p { margin:10px 0 18px 0; color: rgba(255,255,255,0.9); }
+
+    .btn-cta {
+      display:inline-block;
+      background:var(--accent);
+      color:#fff;
+      padding:10px 18px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow: 0 6px 24px rgba(255,112,67,0.12);
+    }
+
+    /* ---------- Cards list ---------- */
+    .list {
+      display:flex;
+      flex-direction:column;
+      gap: 20px;
+    }
+
+    .card {
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:18px;
+      background:var(--card-bg);
+      border-radius: 14px;
+      overflow:hidden;
+      box-shadow: 0 10px 28px rgba(2,6,23,0.06);
+      transition: transform .25s ease, box-shadow .25s;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeInUp .45s forwards;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.08); }
+
+    @keyframes fadeInUp {
+      to { opacity:1; transform:none; }
+    }
+
+    .card .thumb {
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      background:#e6e6e6;
+    }
+
+    .card .content {
+      padding:16px 18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .meta {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .title { font-weight:700; font-size:1.1rem; }
+    .loc { color:var(--muted); font-size:0.95rem; margin-top:6px; }
+
+    .stars { display:flex; gap:6px; align-items:center; margin-top:10px; }
+    .price { color:var(--accent); font-weight:800; font-size:1.15rem; }
+
+    .actions {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .btn-reserve { background:var(--primary); color:#fff; border-radius:10px; padding:10px 14px; text-decoration:none; font-weight:600; }
+    .btn-fav { background:transparent; border:1px solid rgba(15,23,42,0.06); padding:8px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+
+    /* ---------- Paginator ---------- */
+    .pager {
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:18px;
+      align-items:center;
+    }
+    .pager button {
+      background:#fff; border:1px solid #e6e6e6; padding:8px 12px; border-radius:8px; cursor:pointer;
+    }
+    .pager button.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .page { grid-template-columns: 1fr; padding: 18px; }
+      .card { grid-template-columns: 1fr; }
+      .card .thumb { height:200px; }
+      .sidebar { order: 2; width:100%; display:flex; gap:10px; overflow:auto; }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size:1.5rem; }
+      .hero p { font-size:0.95rem; }
+      .card { gap:12px; }
+      .card .thumb { height:160px; }
+    }
+
+    /* ---------- small helpers ---------- */
+    .muted { color:var(--muted); font-size:0.95rem; }
+    .chip { background:#fff; padding:6px 10px; border-radius:999px; border:1px solid rgba(15,23,42,0.04); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a class="brand" href="{% url 'usuarios:home' %}">⚽ CanchaYa</a>
+    <div class="navlinks">
+        <a href="{% url 'usuarios:home' %}">Inicio</a>
+        <a href="#seccion-canchas">Canchas</a>
+        <a href="{% url 'reservas:listar_reservas' %}">Mis Reservas</a>
+        <a href="{% url 'usuarios:logout' %}" style="color:#e11d48; font-weight:600;">
+            Cerrar sesión
+        </a>
+    </div>
+</div>
+
+
+  <!-- HERO -->
+  <div class="hero" role="banner">
+    <div class="inner">
+      <h1>Reserva tu cancha fácil y rápido</h1>
+      <p>Filtra por región, compara precios y reserva el horario que necesites.</p>
+    </div>
+  </div>
+
+  <!-- PAGE GRID -->
+  <div class="page" id="seccion-canchas">
+
+    <!-- SIDEBAR DE FILTROS -->
+    <aside class="sidebar" aria-label="Filtros">
+      <div class="filter-group">
+        <h4>Región</h4>
+        <div id="filter-regiones">
+          <!-- Django: si tienes lista de regiones, itera aquí. Por demo incluyo estático -->
+          <label class="filter-item"><input type="checkbox" value="Talca"> Talca</label>
+          <label class="filter-item"><input type="checkbox" value="Maule"> Maule</label>
+          <label class="filter-item"><input type="checkbox" value="San Clemente"> San Clemente</label>
+          <label class="filter-item"><input type="checkbox" value="San Javier"> San Javier</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Tipo</h4>
+        <div id="filter-tipo">
+          <label><input type="checkbox" value="Cesped"> Césped</label><br>
+          <label><input type="checkbox" value="Sintetica"> Sintética</label><br>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Precio</h4>
+        <div>
+          <label><input type="radio" name="precio" value="any" checked> Todos</label><br>
+          <label><input type="radio" name="precio" value="lt30000"> &lt; $30000</label><br>
+          <label><input type="radio" name="precio" value="gte30000"> ≥ $30000</label>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button id="btn-apply" class="chip">Aplicar</button>
+        <button id="btn-clear" class="chip">Limpiar</button>
+      </div>
+    </aside>
+
+    <!-- LISTADO -->
+    <main>
+      <div class="list" id="cancha-list">
+
+        {# Cada card renderiza una cancha; incluimos atributos data-* para filtrado y paginado #}
+        {% for cancha in canchas %}
+        <article class="card" data-region="{{ cancha.recinto.ubicacion }}" data-tipo="{{ cancha.tipo_superficie }}" data-precio="{{ cancha.precio }}">
+          <!-- imagen: usa MEDIA si existe; si no, fallback al archivo demo en /mnt/data/... -->
+          {% if cancha.imagen %}
+            <img class="thumb" src="{{ cancha.imagen.url }}" alt="Imagen {{ cancha.nombre }}">
+          {% else %}
+            <!-- demo fallback usando el archivo cargado en entorno -->
+            <img class="thumb" src="/mnt/data/1170ec8e-5719-45e1-8779-caea5038e08b.png" alt="Fallback imagen cancha">
+          {% endif %}
+
+          <div class="content">
+            <div>
+              <div class="meta">
+                <div>
+                  <div class="title">{{ cancha.nombre }}</div>
+                  <div class="loc muted">📍 {{ cancha.recinto.ubicacion }}</div>
+                </div>
+
+                <div style="text-align:right;">
+                  <div class="price">${{ cancha.precio }}</div>
+                  <div class="muted">por hora</div>
+                </div>
+              </div>
+
+              <div class="stars">
+                <!-- inline SVG estrellas -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFC107" aria-hidden><path d="M12 .587l3.668 7.431L23.5 9.75l-5.75 5.6L19.336 24 12 19.9 4.664 24 6.25 15.35 0.5 9.75l7.832-1.732z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 .587l3.668 7.431L23.5 9.75l-5.75 5.6L19.336 24 12 19.9 4.664 24 6.25 15.35 0.5 9.75l7.832-1.732z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 .587l3.668 7.431L23.5 9.75l-5.75 5.6L19.336 24 12 19.9 4.664 24 6.25 15.35 0.5 9.75l7.832-1.732z"/></svg>
+              </div>
+
+              <p class="loc" style="margin-top:12px;">Tipo: <strong>{{ cancha.tipo_superficie }}</strong></p>
+            </div>
+
+            <div class="actions">
+              <a href="{% url 'reservas:crear_reserva' cancha.id %}" class="btn-card">Reservar ahora</a>
+              <button class="btn-fav" title="Agregar a favoritos" aria-label="Favorito">
+                <!-- heart svg -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="1.4"><path d="M20.8 7.6c0-2-1.8-3.6-3.9-3.6-1.4 0-2.6.7-3.2 1.7-.6-1-1.8-1.7-3.2-1.7-2.1 0-3.9 1.6-3.9 3.6 0 4.7 7.1 8.9 10.9 11.3 3.8-2.4 10.9-6.6 10.9-11.3z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+
+      </div>
+
+      <!-- PAGINADOR (client-side) -->
+      <div class="pager" id="pager"></div>
+    </main>
+  </div>
+
+  <!-- ---------- JS: filtros y paginador client-side ---------- -->
+  <script>
+    (function(){
+      // Config
+      const pageSize = 4; // items por página
+      const listEl = document.getElementById('cancha-list');
+      const cards = Array.from(listEl.querySelectorAll('.card'));
+      const pagerEl = document.getElementById('pager');
+
+      // Utility: show a subset and hide others
+      function showPage(pageIndex) {
+        const start = pageIndex * pageSize;
+        const end = start + pageSize;
+        cards.forEach((c, i) => {
+          c.style.display = (i >= start && i < end) ? 'grid' : 'none';
+        });
+        renderPager(Math.ceil(filteredCards().length / pageSize), pageIndex);
+      }
+
+      // Filter logic
+      function filteredCards(){
+        // start from original order but only those currently matched by filters
+        return cards.filter(card => card.matches && card.matches !== false && card.style.display !== 'none' ? true : true);
+      }
+
+      // Build pager
+      function renderPager(totalPages, activeIndex=0){
+        pagerEl.innerHTML = '';
+        if (totalPages <= 1) return;
+        for(let i=0;i<totalPages;i++){
+          const btn = document.createElement('button');
+          btn.textContent = (i+1);
+          btn.className = (i===activeIndex)?'active':'';
+          btn.addEventListener('click', ()=> showPage(i));
+          pagerEl.appendChild(btn);
+        }
+      }
+
+      // Initial show -> after filtering we will update pages
+      function refreshView(){
+        // Determine which cards match filters
+        const checkedRegions = Array.from(document.querySelectorAll('#filter-regiones input[type="checkbox"]:checked')).map(i=>i.value);
+        const checkedTipos = Array.from(document.querySelectorAll('#filter-tipo input[type="checkbox"]:checked')).map(i=>i.value);
+        const precioSel = document.querySelector('input[name="precio"]:checked')?.value || 'any';
+
+        cards.forEach(card=>{
+          const region = (card.dataset.region || '').trim();
+          const tipo = (card.dataset.tipo || '').trim();
+          const precio = parseFloat(card.dataset.precio || 0);
+
+          let okRegion = checkedRegions.length ? checkedRegions.includes(region) : true;
+          let okTipo = checkedTipos.length ? checkedTipos.includes(tipo) : true;
+          let okPrecio = true;
+          if (precioSel === 'lt30000') okPrecio = precio < 30000;
+          if (precioSel === 'gte30000') okPrecio = precio >= 30000;
+
+          card.style.display = (okRegion && okTipo && okPrecio) ? 'grid' : 'none';
+        });
+
+        // build pager based on visible cards
+        const visible = cards.filter(c=> c.style.display !== 'none');
+        const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
+        // show first page of filtered results
+        // set index relative to visible cards: hide all then show first page slice
+        cards.forEach(c=> c.style.display = 'none');
+        visible.slice(0, pageSize).forEach(c => c.style.display = 'grid');
+
+        // render pager using number of pages
+        pagerEl.innerHTML = '';
+        for(let i=0;i<totalPages;i++){
+          const btn = document.createElement('button');
+          btn.textContent = (i+1);
+          if (i===0) btn.classList.add('active');
+          btn.addEventListener('click', ()=> {
+            // show that page (using visible list)
+            visible.forEach((c)=> c.style.display='none');
+            visible.slice(i*pageSize, (i+1)*pageSize).forEach(c=> c.style.display='grid');
+            // mark active
+            Array.from(pagerEl.children).forEach(b=> b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+          pagerEl.appendChild(btn);
+        }
+      }
+
+      // Bind apply/clear
+      document.getElementById('btn-apply').addEventListener('click', (e)=>{ e.preventDefault(); refreshView(); });
+      document.getElementById('btn-clear').addEventListener('click', (e)=> {
+        e.preventDefault();
+        document.querySelectorAll('#filter-regiones input, #filter-tipo input').forEach(i=> i.checked = false);
+        document.querySelector('input[name="precio"][value="any"]').checked = true;
+        refreshView();
+      });
+
+      // Initial render
+      refreshView();
+
+      // Accessibility: keyboard navigation for pager
+      pagerEl.addEventListener('keydown', (e)=> {
+        if (e.key === 'ArrowRight') {
+          const next = pagerEl.querySelector('button.active + button');
+          if (next) next.click();
+        } else if (e.key === 'ArrowLeft') {
+          const prev = Array.from(pagerEl.children).reverse().find(b => b.classList.contains('active'))?.previousElementSibling;
+          if (prev) prev.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagar Reserva</title>
+</head>
+
+<body>
+    <h2>Pago de la reserva</h2>
+
+    <p>Cancha: <b>{{ reserva.cancha.nombre }}</b></p>
+    <p>Fecha: <b>{{ reserva.fecha }}</b></p>
+    <p>Horario: <b>{{ reserva.hora_inicio }} - {{ reserva.hora_fin }}</b></p>
+    <p>Precio: <b>${{ reserva.cancha.precio }}</b></p>
+
+    <p><i>Aquí iría el flujo real de pago (Webpay, transferencia, etc).</i></p>
+
+    <a href="{% url 'reservas:listar_reservas' %}">Volver</a>
+</body>
+</html>

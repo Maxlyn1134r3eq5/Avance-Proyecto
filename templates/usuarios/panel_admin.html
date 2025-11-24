@@ -1,0 +1,293 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .header {
+            background: #003b88;
+            color: white;
+            padding: 20px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #003b88;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #003b88;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            background: #fafafa;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #e6f0ff;
+        }
+
+        tbody tr:hover td {
+            background-color: #d1e3ff;
+            cursor: default;
+        }
+
+        .btn {
+            padding: 7px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .btn-create { background: #008000; }
+        .btn-edit   { background: #d4a400; }
+        .btn-delete { background: #cc0000; }
+
+        .actions-row { margin-bottom: 12px; }
+
+        @media (max-width: 800px) {
+            .container { padding: 12px; }
+            .header { font-size: 20px; padding: 14px; }
+            table, th, td { font-size: 13px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Panel Administrativo - Bienvenido {{ request.user.username|default:"Invitado" }}
+            <a href="{% url 'usuarios:logout' %}" style="color:#e11d48; font-weight:600;">
+            Cerrar sesión
+        </a>
+</div>
+
+<div class="container">
+
+    <!-- ==================== ESTADÍSTICAS     <div class="card">
+        <div class="title">Estadísticas del sistema 📈</div>
+        <canvas id="statsChart" width="800" height="300" aria-label="Gráfico de Estadísticas"></canvas>
+    </div>==================== -->
+    <!-- ==================== USUARIOS ==================== -->
+    <div class="card">
+        <div class="title">Usuarios Registrados</div>
+
+        <div class="actions-row">
+            <a href="{% url 'usuarios:usuario_create' %}" class="btn btn-create">➕ Crear Usuario</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email|default:"-" }}</td>
+                <td>{{ u.rol|default:"cliente" }}</td>
+
+                <td>
+                    <a href="{% url 'usuarios:usuario_edit' u.id %}" class="btn btn-edit">Editar</a>
+                    <a href="{% url 'usuarios:usuario_delete' u.id %}" class="btn btn-delete"
+                       onclick="return confirm('¿Eliminar al usuario {{ u.username }}? Esta acción no se puede deshacer.')">
+                       Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center">No hay usuarios registrados.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ==================== RESERVAS ==================== -->
+    <div class="card">
+        <div class="title">Reservas Realizadas</div>
+
+        <div class="actions-row">
+            <a href="{% url 'usuarios:admin_reserva_create' %}" class="btn btn-create">➕ Crear Reserva</a>
+            <a href="{% url 'usuarios:admin_reserva_list' %}" class="btn btn-edit">Ver CRUD Completo</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Cancha</th>
+                    <th>Fecha</th>
+                    <th>Hora Inicio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for r in reservas %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.usuario.username }}</td>
+                <td>{{ r.cancha.nombre }}</td>
+                <td>{{ r.fecha_reserva }}</td>
+                <td>{{ r.hora_inicio }}</td>
+                <td>{{ r.estado }}</td>
+
+                <td>
+                    <a href="{% url 'usuarios:admin_reserva_edit' r.id %}" class="btn btn-edit">Editar</a>
+                    <a href="{% url 'usuarios:admin_reserva_delete' r.id %}" class="btn btn-delete"
+                       onclick="return confirm('¿Eliminar la reserva #{{ r.id }}?')">
+                       Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" style="text-align:center">No hay reservas registradas.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ==================== CANCHAS ==================== -->
+    <div class="card">
+        <div class="title">Canchas Registradas</div>
+
+        <div class="actions-row">
+            <a href="{% url 'usuarios:admin_cancha_create' %}" class="btn btn-create">➕ Registrar Cancha</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Recinto</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for c in canchas %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.nombre }}</td>
+                <td>${{ c.precio }}</td>
+                <td>{{ c.recinto.nombre }}</td>
+
+                <td>
+                    <a href="{% url 'usuarios:admin_cancha_edit' c.id %}" class="btn btn-edit">Editar</a>
+                    <a href="{% url 'usuarios:admin_cancha_delete' c.id %}" class="btn btn-delete"
+                       onclick="return confirm('¿Eliminar la cancha {{ c.nombre }}?')">
+                       Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center">No hay canchas registradas.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    try {
+        const canvas = document.getElementById('statsChart');
+        if (!canvas) return;
+
+        const usuariosCount = Number("{{ usuarios|length|default:0 }}") || 0;
+        const reservasCount = Number("{{ reservas|length|default:0 }}") || 0;
+        const canchasCount  = Number("{{ canchas|length|default:0 }}") || 0;
+
+        new Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels: ['Usuarios', 'Reservas', 'Canchas'],
+                datasets: [{
+                    label: 'Cantidad',
+                    data: [usuariosCount, reservasCount, canchasCount],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 206, 86, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(255, 206, 86, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+
+    } catch (err) {
+        console.error('❌ Error al cargar el gráfico:', err);
+    }
+});
+</script>
+
+</body>
+</html>
